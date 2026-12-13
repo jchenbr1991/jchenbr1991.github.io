@@ -1,0 +1,25 @@
+#comments{border-top:1px solid #d9dfd9;margin:48px 0 32px;padding:30px 0 0;scroll-margin-top:28px;font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#29332e;text-align:left}
+#comments *{box-sizing:border-box}
+#comments h2{font:600 23px/1.45 "Songti SC","Noto Serif CJK SC",serif;margin:0;color:#192623}
+#comments small,#comments time,#comments .note{font:normal 13px/1.6 system-ui,sans-serif;color:#62716a}
+#comments .row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#comments button,#comments a{font:inherit;font-size:14px;color:#186353;background:none;border:0;padding:6px 0;cursor:pointer}
+#comments button:hover,#comments a:hover{text-decoration:underline}
+#comments button.primary{color:white;background:#195e52;padding:8px 20px;border-radius:6px;min-height:42px;font-weight:500}
+#comments button.primary:hover{background:#104a40;text-decoration:none}
+#comments :disabled{opacity:.6;cursor:wait}
+#comments form{margin:20px 0 26px}
+#comments input,#comments textarea{display:block;font:inherit;font-size:16px;color:inherit;border:1px solid #cbd4cc;border-radius:6px;padding:10px 13px;background:#fff;max-width:100%;width:100%}
+#comments textarea{resize:vertical;min-height:118px;margin:10px 0;line-height:1.7}
+#comments :focus-visible{outline:2px solid #2b7465;outline-offset:2px}
+#comments .message{border-top:1px solid #dee3dd;padding:18px 0 13px;overflow-wrap:anywhere}
+#comments .message .message{border:0;border-left:2px solid #dde5df;padding:5px 0 5px 15px;margin:10px 0 5px 5px}
+#comments .body{white-space:pre-wrap;margin:5px 0 0}
+#comments .author{font-weight:600;font-size:15px}
+#comments .feedback{font-size:14px;line-height:1.6;margin:8px 0;color:#226655}
+#comments .error{color:#973c24}
+#comments [hidden]{display:none!important}
+#comments .replying{background:#eaf1eb;padding:4px 12px;font-size:14px;border-radius:5px}
+#comments .actions{display:flex;gap:18px}
+#comments .trap{position:absolute;left:-9999px}
+@media(max-width:480px){#comments .row{gap:6px}#comments button.primary{padding:8px 14px}#comments .note{font-size:12px}}

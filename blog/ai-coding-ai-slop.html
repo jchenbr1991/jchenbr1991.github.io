@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fafaf8"><link rel="canonical" href="https://chenjing.net/blog/ai-coding-ai-slop.html">
 <meta property="og:type" content="article"><meta property="og:title" content="告别 Reset：AI 工程能力的 Zero 时刻"><meta property="og:description" content="今天写的代码，就是明天继续开发的环境。AI 能否从自己留下的后果中学到工程经验，再把它用在未曾遇到的任务上？"><meta property="og:url" content="https://chenjing.net/blog/ai-coding-ai-slop.html"><meta property="og:image" content="https://chenjing.net/assets/ai-coding-slop/1.webp">
 <style>*{box-sizing:border-box}body{margin:0;background:#fafaf8;color:#242a29;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}a{color:#9e482e;text-decoration:underline;text-underline-offset:.18em}header a,footer a{text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #9e482e;outline-offset:3px}main,header,footer{max-width:760px;margin:auto;padding:0 24px}header{padding-top:25px;padding-bottom:20px;font-size:13px;border-bottom:1px solid #dedfd9}h1{font-size:32px;line-height:1.35;margin:10px 0 14px;letter-spacing:-.025em;text-wrap:balance}img{max-width:100%;height:auto;display:block}footer{border-top:1px solid #dedfd9;padding-top:20px;padding-bottom:36px;font-size:13px;margin-top:35px}.part{margin:34px 0 0;color:#65554c;font-size:13px;letter-spacing:.11em}.series nav ul{list-style:none;padding:0;margin:0}.series li{margin:8px 0}@media(max-width:500px){h1{font-size:26px}main,header,footer{padding-left:20px;padding-right:20px}} .entry p{margin:0 0 17px;line-height:1.9;font-size:16px;color:#363c38;overflow-wrap:anywhere}.entry h2{font-size:21px;line-height:1.55;margin:38px 0 16px;font-weight:600}.entry h3{font-size:17px;line-height:1.55;margin:28px 0 12px;font-weight:600}.entry figure{margin:26px 0 30px}.entry img{width:100%;border-radius:8px}.entry figcaption{font-size:13px;color:#626660;line-height:1.65;margin-top:10px}.entry .byline{font-size:13px;color:#636962;margin:0 0 24px}footer a+a,header a+a{margin-left:18px}</style>
-</head>
+<link rel="stylesheet" href="/assets/comments.css?v=1"><script defer src="/assets/comments.js?v=1"></script></head>
 <body><header><a href="/">In Search of Possibility · 陈竞</a><a href="/blog/">文章</a></header><main id="main">
 <article class="entry">
 <div class="part">AI 与工程</div>
@@ -136,8 +136,24 @@
 <p>这当然有它的合理性。</p>
 <p>只是对于一些更加基础、目前还无法清晰定义商业化路径的智能构建方法的探索，确实比较难找到合适的机会和资源。</p>
 <p>我自己对此还是觉得有些遗憾。</p>
-<p>如果你也在思考类似的问题，或者正在进行这方面的探索，欢迎通过<a href="/#name">我的个人主页</a>联系我。</p>
+<p>如果你也在思考类似的问题，或者正在进行这方面的探索，欢迎在下方<a href="#comments">留言交流</a>，也可以通过<a href="/#name">我的个人主页</a>联系我。</p>
 <p>希望有机会一起做一些有意思的事情。</p>
 </article>
-</main><footer><a href="/blog/">返回文章目录</a><a href="/">个人主页</a></footer></body>
+<section id="comments" aria-labelledby="comment-heading">
+<div class="row"><h2 id="comment-heading">留言交流 <small id="cj-total"></small></h2><button type="button" id="cj-refresh">刷新留言</button></div>
+<noscript>请启用 JavaScript 以阅读和发表留言。</noscript>
+<form id="cj-form" hidden>
+<div class="row replying" hidden><span></span><button type="button">取消回复</button></div>
+<input name="nickname" placeholder="昵称" aria-label="昵称" autocomplete="nickname" maxlength="24" required>
+<input name="website" class="trap" autocomplete="off" tabindex="-1" aria-hidden="true">
+<textarea name="body" placeholder="写下你的看法…" aria-label="留言内容" rows="4" maxlength="1500" required></textarea>
+<div class="row"><span class="note">留言公开可见，请勿填写联系方式。</span><button type="submit" class="primary">发表留言</button></div>
+<div role="status" class="feedback"></div>
+</form>
+<div id="cj-status" class="note" role="status">正在读取留言…</div>
+<div id="cj-list"></div>
+<button type="button" id="cj-more" hidden>加载更早的留言</button>
+</section>
+
+</main><footer><a href="/blog/">返回文章目录</a><a href="/#name">联系我</a></footer></body>
 </html>
