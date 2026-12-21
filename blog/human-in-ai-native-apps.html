@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 原生应用中的人 | 陈竞</title><meta name="description" content="从工作空间、模型能力、意图补全、实时语音到行动闭环，重新思考人在 AI 原生应用中的位置。">
+<link rel="canonical" href="https://chenjing.net/blog/human-in-ai-native-apps.html"><meta name="theme-color" content="#fafaf8">
+<meta property="og:type" content="article"><meta property="og:title" content="AI 原生应用中的人"><meta property="og:description" content="从工作空间、模型能力、意图补全、实时语音到行动闭环，重新思考人在 AI 原生应用中的位置。"><meta property="og:url" content="https://chenjing.net/blog/human-in-ai-native-apps.html"><meta property="og:image" content="https://chenjing.net/assets/human-in-ai-native-apps/workspace.webp">
+<link rel="stylesheet" href="/assets/cj-essays.css"><link rel="stylesheet" href="/assets/comments.css?v=1"><script defer src="/assets/comments.js?v=1"></script>
+<style>.english-subtitle{font:italic 16px/1.5 Georgia,serif;color:#596662;margin:5px 0 12px}.sources{font-size:14px;color:#596662}.sources a{display:block;margin:4px 0}</style>
+</head><body><header><a href="/">In Search of Possibility · 陈竞</a><a href="/blog/">文章</a></header>
+<main id="main"><article><div class="part">AI 与智能</div>
+<h1>AI 原生应用中的人</h1><p class="english-subtitle" lang="en">Human in AI-Native Apps</p><p class="date">陈竞 · <time datetime="2026-12-21">2026 年 12 月 21 日</time></p>
+<p>有一个颇为矛盾的现象。</p>
+<p>AI 已经能够写出复杂的程序、推导数学问题，甚至参与科学发现，人却仍然要在一个个会话之间搬运信息，精心组织提示词，把模型生成的结果复制到另一个软件里，再亲自完成验证。</p>
+<p>过去几年，智能的供给发生了剧变，人与软件的关系却没有发生同等程度的变化。</p>
+<p>最近密集使用 ChatGPT，尤其是在 Astra 6.3、GPT-Live 1.2 和 Skydive 更新之后，我开始感受到这种变化。</p>
+<h2>一、智能需要自己的工作空间</h2>
+<p>传统软件的基本单位是应用，早期 AI 产品的基本单位是会话。</p>
+<p>一个 Session 是一个独立的上下文。开发项目时，切换 Session、终端或者项目，往往意味着需要重新交代一遍事情。即使每一个模型都足够聪明，把它们连接起来的仍然是人。</p>
+<p>最近 ChatGPT Desktop App 给我留下最深印象的，恰恰不是模型本身，而是它的内联能力。</p>
+<p>会话之间、终端之间、项目之间，信息和工作可以更加自然地衔接。相比我之前使用 Antigravity 的体验，跨会话管理、延续工作以及对具体修改的判断，都顺畅了许多。</p>
+<figure><img src="/assets/human-in-ai-native-apps/workspace.webp" alt="孤立会话中人负责搬运信息；连通的工作空间中 Agent 可以在授权范围内协调工作。" width="1200" height="800" loading="lazy" decoding="async"><figcaption>从孤立的会话到连通的工作空间。</figcaption></figure>
+<p>对人来说，这是操作成本的降低。对 Agent 来说，却是工作空间的扩展。</p>
+<p>这两件事不能混为一谈。一个只能在孤立的会话中工作的 Agent，即使非常聪明，也很难独立承担一个持续演进的项目。</p>
+<p><strong>智能的工作能力，取决于它能够触及的世界。</strong></p>
+<h2>二、综合能力比单项能力更重要</h2>
+<p>前段时间，我实际上把相当一部分开发工作迁移到了 Gemini。</p>
+<p>在此前的使用体验中，Gemini 的世界知识、思维和沟通能力令我印象深刻，Claude 的架构能力和前端审美也很突出。GPT 更多被我用来解决真正困难的工程问题。</p>
+<p>有意思的是，Gemini 经常能和我把一件事情讨论得很清楚，但真正到了工程实现，依然会出现大量问题。以前的 GPT 则恰好相反：明明能力很强，沟通起来却令人费解。</p>
+<p>Astra 6.3 的变化，让我第一次在同一个模型上同时获得了令自己满意的工程、架构、审美和沟通能力。</p>
+<figure><img src="/assets/human-in-ai-native-apps/capability.webp" alt="四种专业能力需要人反复交接，与单个模型中的持续协作形成对比。" width="1200" height="800" loading="lazy" decoding="async"><figcaption>单项能力之间的交接，与综合能力带来的连续性。</figcaption></figure>
+<p>一个真实的开发项目，并不是若干道独立的考题。理解需求、设计架构、实现细节、验证结果，彼此有着大量的依赖关系。</p>
+<p>单项能力不均衡时，人需要频繁介入，弥补模型的短板，甚至重新组织整个工作流程。</p>
+<p>模型能力的全面提升，最直接的价值不是每一个环节做得更好，而是<strong>人终于可以少接管几个环节。</strong></p>
+<h2>三、意图比指令更重要</h2>
+<p>最近有一个很不起眼的功能，却给我带来了很强的惊喜感：Prompt 自动补全。</p>
+<p>我只写了几句话，它便能预测我接下来准备写什么。很多时候，甚至连我打算强调的具体要求都能补出来。以我自己的使用体验而言，采纳率相当高。</p>
+<p>想一想，这件事其实并不简单。</p>
+<p>过去几年，人们把大量精力花在 Prompt Engineering 上。我们学习如何表达目标、提供背景、约束输出，甚至如何用机器更容易理解的方式组织自己的思维。</p>
+<figure><img src="/assets/human-in-ai-native-apps/intent.webp" alt="输入了一部分需求后，系统补全其余意图；用户确认建立反馈。" width="1200" height="800" loading="lazy" decoding="async"><figcaption>意图补全与用户确认构成潜在的学习反馈。</figcaption></figure>
+<p>然而，人的意图与一个完整、准确的指令之间，本来就存在距离。</p>
+<p>要求用户跨越这段距离，是传统软件的设计逻辑。AI 原生应用理应有能力主动理解并补全这段距离，然后让人确认。</p>
+<p>这个功能还有一层隐含的价值：每一次补全后的采纳、修改或拒绝，都是一次关于用户意图的反馈。在获得适当授权、能够识别反馈含义的前提下，它天然具备构建强化学习数据闭环的潜力。</p>
+<p>我并不知道 OpenAI 是否真的已经将这些反馈用于训练。但这个产品机制本身值得玩味。</p>
+<p><strong>好的产品设计，不必在改善体验和改善智能之间做选择。</strong></p>
+<h2>四、输入方式决定人的思维状态</h2>
+<p>对于复杂问题，我经常更愿意和 AI 聊天，而不是打字。</p>
+<p>这不是因为我打字慢。早年做程序开发时，我已经能够一边敲代码，一边在脑子里思考别的事情。但这是一项需要训练的能力，并不是人最自然的思维状态。</p>
+<p>很多时候，一个想法并不是先完整地存在于脑子里，然后被表达出来。它是在表达的过程中逐渐成形的。</p>
+<p>说话允许人停顿、转折、推翻刚才的判断，再继续往下想。对于探索性的思考，这比要求自己先组织一段完整的文字更加自然。</p>
+<figure><img src="/assets/human-in-ai-native-apps/voice.webp" alt="打字时思维被拆成离散的文本，语音允许思考与表达持续进行。" width="1200" height="800" loading="lazy" decoding="async"><figcaption>在探索性思考中，语音可以减少表达与思考之间的转换。</figcaption></figure>
+<p>过去语音 AI 经常需要在能力和实时性之间做取舍：自然的对话不够聪明，足够聪明的模型又让交流变得迟滞。</p>
+<p>GPT-Live 1.2 让我看到了一种不同的架构。实时的模型负责听、说和感知，需要更复杂的推理和执行时，可以将任务交给后端模型。两边能够协作，而不是让人反复切换工作模式。</p>
+<p>这有一点类似人类认知中的 System 1 和 System 2，虽然还远不是等价的双系统认知架构。</p>
+<p>在我看来，语音交互的价值不止是单位时间内可以表达更多信息。</p>
+<p><strong>它让人不必为了使用智能，而改变自己思考的方式。</strong></p>
+<h2>五、从输出答案到面对后果</h2>
+<p>最近我让 Skydive 帮我安装了一个游戏，然后让它自己去玩。</p>
+<p>相比它操作桌面的速度，一个细节更让我兴奋：我看到它在游戏中犯了错，随后开始总结，并调整自己的行为。</p>
+<p>我做了多年自动驾驶和自主系统，对这种行为并不陌生。但在一个通用的 AI 应用里看到它，感觉很不一样。</p>
+<p>计划是对未来的一种假设。在真实环境中，行动的结果经常不符合预期。自主系统的关键并不在于它能否生成一个完美的计划，而在于当计划失效的时候，它能否感知变化，并作出修正。</p>
+<figure><img src="/assets/human-in-ai-native-apps/loop.webp" alt="同一个游戏中，Agent 根据行动的结果发现失败并调整动作。" width="1200" height="800" loading="lazy" decoding="async"><figcaption>感知、行动、反馈、修正：执行本身成为下一步决策的输入。</figcaption></figure>
+<p>这要求实时性，也要求闭环。</p>
+<p>Skydive 的价值恰恰在这里：它不仅可以操作计算机，而且可以持续观察自己的操作结果，人也可以在执行过程中随时干预。</p>
+<p>当然，任务中的总结与修正，不等于模型权重已经发生变化。但至少，智能开始面对自身行动的后果，并把这些后果带入下一次决策。</p>
+<p>过去，人负责行动和结果，AI 负责提供建议。现在，这个分工开始改变。</p>
+<h2>人的位置</h2>
+<p>从工作空间、模型能力、意图补全、实时语音，再到对环境的闭环操作，我越来越觉得，这些看似独立的功能背后，真正值得讨论的是人在 AI 原生应用中的位置。</p>
+<p>在传统应用中，人需要理解软件、操作软件，再通过软件改变世界。</p>
+<p>而在 AI 原生应用中，人应当更多地定义目标、表达偏好、做出判断，并决定哪些结果值得追求。至于如何在软件之间搬运信息、如何执行具体操作、如何从失败中恢复，这些未必都应当由人承担。</p>
+<p>这里的应用也不必局限于软件。它可以存在于设备中，甚至直接连接物理世界。</p>
+<p>这让我产生了两个新的问题。</p>
+<p>当 AI 进入一个不断变化、充满不确定性的物理世界，实时交互和闭环能力会怎样改变智能的形态？而物理世界中持续涌现的信息，又会给 AI 的自我进化带来什么？</p>
+<p>当智能的供给不断扩大，我们是否真的具备利用它的能力？既能把单个模型的智能发挥到足够深，又能组织成千上万个 Agent 进行有效、长期的协作？</p>
+<p>一个关乎智能本身如何进化，一个关乎人如何使用智能。</p>
+<p>留待后文。</p>
+
+<div class="sources"><p>相关阅读</p><a href="https://deploymentsafety.openai.com/gpt-live-1-2">GPT-Live-1.2 System Card</a><a href="https://openai.com/index/meet-skydive/">Meet Skydive</a><a href="https://blog.eladgil.com/p/ai-10x-in-2027">Elad Gil: AI 10X in 2027</a></div>
+</article>
+<section id="comments" aria-labelledby="comment-heading">
+<div class="row"><h2 id="comment-heading">留言交流 <small id="cj-total"></small></h2><button type="button" id="cj-refresh">刷新留言</button></div>
+<noscript>请启用 JavaScript 以阅读和发表留言。</noscript>
+<form id="cj-form" hidden>
+<div class="row replying" hidden><span></span><button type="button">取消回复</button></div>
+<input name="nickname" placeholder="昵称" aria-label="昵称" autocomplete="nickname" maxlength="24" required>
+<input name="website" class="trap" autocomplete="off" tabindex="-1" aria-hidden="true">
+<textarea name="body" placeholder="写下你的看法…" aria-label="留言内容" rows="4" maxlength="1500" required></textarea>
+<div class="row"><span class="note">留言公开可见，请勿填写联系方式。</span><button type="submit" class="primary">发表留言</button></div>
+<div role="status" class="feedback"></div>
+</form>
+<div id="cj-status" class="note" role="status">正在读取留言…</div>
+<div id="cj-list"></div>
+<button type="button" id="cj-more" hidden>加载更早的留言</button>
+</section>
+</main><footer><a href="/blog/">返回文章目录</a><a href="/#name">联系我</a></footer></body></html>
