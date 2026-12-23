@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从 Skydive 看物理 AI：不确定性逼 AI 实时 | 陈竞</title><meta name="description" content="从 Skydive 的实时行动闭环出发，思考物理世界的不确定性、快慢系统协作，以及 AI 主动获取数据的演进方向。">
+<link rel="canonical" href="https://chenjing.net/blog/skydive-physical-ai.html"><meta name="theme-color" content="#fafaf8">
+<meta property="og:type" content="article"><meta property="og:title" content="从 Skydive 看物理 AI：不确定性逼 AI 实时"><meta property="og:description" content="从 Skydive 的实时行动闭环出发，思考物理世界的不确定性、快慢系统协作，以及 AI 主动获取数据的演进方向。"><meta property="og:url" content="https://chenjing.net/blog/skydive-physical-ai.html"><meta property="og:image" content="https://chenjing.net/assets/skydive-physical-ai/uncertainty.webp">
+<link rel="stylesheet" href="/assets/cj-essays.css"><link rel="stylesheet" href="/assets/comments.css?v=1"><script defer src="/assets/comments.js?v=1"></script>
+<style>.english-subtitle{font:italic 16px/1.5 Georgia,serif;color:#596662;margin:5px 0 12px}.sources{font-size:14px;color:#596662}.sources a{display:block;margin:4px 0}</style>
+</head><body><header><a href="/">In Search of Possibility · 陈竞</a><a href="/blog/">文章</a></header>
+<main id="main"><article><div class="part">物理 AI</div>
+<h1>从 Skydive 看物理 AI：不确定性逼 AI 实时</h1><p class="date">陈竞 · <time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
+<p>上一篇文章里，我写了自己使用 Skydive 的一个经历：让 AI 安装一个游戏，然后让它自己去玩。</p>
+<p>当它发现自己的操作没有得到预期的结果，开始总结、调整，并继续行动时，我有一种很熟悉的感觉。</p>
+<p>在过去多年做自主飞行和自动驾驶的过程中，我一直在面对类似的问题：</p>
+<p><strong>一个智能系统如何在一个不确定的世界中持续工作？</strong></p>
+<h2>一、世界不会停下来等你</h2>
+<p>在数字世界中，我们可以把一个程序停下来，保存当前状态，在充分思考之后再继续执行。很多计算任务也能够通过重放，回到先前的输入和状态。</p>
+<p>物理世界不能这样。</p>
+<p>一架无人机在空中飞行时，其观测存在误差，风会改变它的运动，执行器也很难精确地完成每一个指令。即使没有新的指令，它和周围环境依然在变化。</p>
+<p>更麻烦的是，不确定性具有时序上的传播和累积。</p>
+<p>想象一下闭着眼睛走直线。第一步可能只偏离一点点，第二步的偏差又建立在第一步的结果上。走得足够久，人就很难确认自己究竟在哪里。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/skydive-physical-ai/uncertainty.webp" width="1200" height="800" alt="物理环境持续演化，观测与行动之间的不确定性可能随时间累积。"><figcaption>物理环境持续演化，观测与行动之间的不确定性可能随时间累积。</figcaption></figure>
+<p>数字世界当然也存在不确定性，实时游戏和金融市场就是例子。但在物理世界中，观测不完备、执行有偏差、外部环境持续变化，是无法回避的基本条件。</p>
+<p><strong>物理世界最难处理的事情之一，不是计算本身，而是计算期间世界还在变化。</strong></p>
+<h2>二、闭环并不是 AI 发明的</h2>
+<p>人类早就知道如何与不确定性相处。</p>
+<p><strong>核电站。</strong> 人们不会仅仅在设计之初计算出一个理想运行状态，然后祈祷系统始终按照设计运行。持续监测、反馈调节和独立的安全保障共同维持系统运行。</p>
+<p><strong>自动驾驶。</strong> 行人和车辆的行为不完全可预测，控制指令也不可能毫无误差。系统必须不断重新观测环境，根据变化调整自己的行为。</p>
+<p><strong>办公室保洁。</strong> 清洁员早上打扫得再彻底，也不能保证下午的卫生状况。人流量、使用方式和耗材消耗都在变化。保持卫生依靠的不是一次完美的清洁，而是持续巡检和及时处理。</p>
+<p><strong>植物养护。</strong> 土壤湿度会随温度、蒸发和植物吸收而改变。按照固定计划浇水和观察植物、土壤状态再决定是否浇水，是两种不同的逻辑。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/skydive-physical-ai/feedback.webp" width="1200" height="800" alt="核电站、自动驾驶、保洁和植物养护：不同时间尺度上的反馈与修正。"><figcaption>核电站、自动驾驶、保洁和植物养护：不同时间尺度上的反馈与修正。</figcaption></figure>
+<p>这四个系统在技术复杂度和运行尺度上相差甚远，背后的逻辑却相同：通过不断观测真实状态，判断它与目标的偏差，再采取行动。</p>
+<p>没有反馈的系统，在初始假设失效之后，很难知道自己已经偏离了目标。</p>
+<p><strong>闭环解决的是如何消除误差，实时性解决的是是否还来得及消除误差。</strong></p>
+<h2>三、太迟的正确，不再正确</h2>
+<p>如果在无人机已经坠毁之后才算出应该怎样调整姿态，这个计算即使完全正确，也没有任何意义。</p>
+<p>我过去一直觉得，物理系统的智能水平不是一个能够脱离时间单独评价的指标。</p>
+<p>在常规的 AI Benchmark 中，模型花一分钟和花十分钟得出同样的答案，至多意味着效率有所不同。</p>
+<p>但如果把这道题变成对一个正在变化的世界做决策，后者可能已经是错误的决策。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/skydive-physical-ai/timing.webp" width="1200" height="800" alt="上：及时反馈，持续修正；下：延迟反馈，偏差扩大。虚线为目标轨迹。"><figcaption>上：及时反馈，持续修正；下：延迟反馈，偏差扩大。虚线为目标轨迹。</figcaption></figure>
+<p>时间延迟越长，在此期间发生的变化就可能越多，基于旧观测作出的决策也越容易失效。</p>
+<p>提高观测和反馈的频率，可以让系统在误差还没有发散到不可恢复的程度时进行修正。</p>
+<p>当然，核电站、行驶中的车辆、卫生间和植物具有完全不同的动态特性；传感器质量、执行能力和控制稳定性也都会约束有效的反馈频率。</p>
+<p><strong>实时的定义，不是无限快，而是在环境允许的时间内完成有效决策。</strong></p>
+<h2>四、快系统与慢系统</h2>
+<p>理解了这一点，再回头看 Skydive，就能够理解它的实时性为什么重要。</p>
+<p>如果一个计算机 Agent 需要几十秒才能完成一次操作，即使它每一步都很聪明，用户也很难在执行的过程中与它自然协作，更不用说面对一个持续变化的环境。</p>
+<p>当观察、行动、反馈和调整的延迟降低到足够小，整个系统能够呈现出一种新的行为：它不必在执行一整套计划之后才知道自己是否做对了。</p>
+<p>这也是 GPT Live 给我带来的另一个启发。</p>
+<p>我想，这可能是未来通用 AI 系统架构的一种重要方向。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/skydive-physical-ai/architecture.webp" width="1200" height="800" alt="快系统持续感知和行动；慢系统深入推理，并将新的判断反馈给快系统。"><figcaption>快系统持续感知和行动；慢系统深入推理，并将新的判断反馈给快系统。</figcaption></figure>
+<p><strong>前端是一个快系统，为不确定性负责。</strong></p>
+<p><strong>后端是一个慢系统，为思考深度负责。</strong></p>
+<p>快系统持续观测环境，处理变化，对行动的后果作出反应。慢系统进行长程推演，分析复杂问题，从积累的经验中提炼知识。</p>
+<p>两者之间需要持续的信息交换。快系统发现了原有认知无法解释的现象，就应该让慢系统重新思考；慢系统形成新的判断，再反过来指导快系统。</p>
+<p>这与人类认知中的 System 1 和 System 2 有一定相似性。</p>
+<p>但在工程上，真正重要的不是采用这两个名字，而是两种不同时间尺度的智能如何形成有效的协作。</p>
+<p>实时性和思考深度，不必是同一个模型必须同时解决的问题。</p>
+<h2>五、为什么我们需要物理 AI？</h2>
+<p>直接的答案是应用。</p>
+<p>物理世界中的应用场景远比我们今天看到的 AI 产品丰富。从农业、制造、物流、交通，到家庭生活，大量工作最终需要改变现实中的某种状态。</p>
+<p>一份再精彩的餐厅经营分析，不能替厨房洗掉一个盘子。</p>
+<p>一份完善的物流调度方案，也不能凭空将商品送到用户手中。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/skydive-physical-ai/value.webp" width="1200" height="800" alt="智能通过生产、交付与服务，最终改变人的现实生活。"><figcaption>智能通过生产、交付与服务，最终改变人的现实生活。</figcaption></figure>
+<p>数字智能创造的价值当然是真实的。但对于大量以物质、能源、空间和服务为最终交付的行业，完成信息层面的工作只是其中一部分。</p>
+<p>人们最终关心的，仍然是自己的生活发生了什么变化。</p>
+<p>我认为，物理 AI 的意义还远不止于此。</p>
+<h2>六、智能需要为自己寻找数据</h2>
+<p>今天的大模型，主要从人类积累下来的数据中学习。</p>
+<p>文字、图片、视频、程序和科学文献，大量是人类对世界的观测、抽象和表达。</p>
+<p>数字世界也能产生新的结构和经验，例如数学推导、代码执行和模拟实验。但要了解一个真实世界中尚未被观测的现象，仅从已有数据中生成更多数据，并不能保证获得相应的外部证据。</p>
+<p>人类的学习并不完全依赖阅读其他人留下的记录。</p>
+<p>我们来到一个陌生的地方，会四处看一看；不知道物体有多重，可以试着拿起来；对某件事情有怀疑，可以设计一个实验。</p>
+<p>我们会根据自己的认知缺口，决定下一步去获得什么信息。</p>
+<p><strong>物理 AI 首先改变的，就是获取数据的主动权。</strong></p>
+<figure><img loading="lazy" decoding="async" src="/assets/skydive-physical-ai/data.webp" width="1200" height="800" alt="通过主动观测、实验与反馈，智能有机会从不同领域中学习可复用的方法。"><figcaption>通过主动观测、实验与反馈，智能有机会从不同领域中学习可复用的方法。</figcaption></figure>
+<p>其次，物理世界本身提供了极为丰富的信息源。</p>
+<p>从时间上讲，世界持续变化，新的观测可以持续发生。</p>
+<p>从空间和观测维度上讲，视觉、声音、触觉、力觉，不同的尺度、不同的传感器、不同的观测角度，都有机会揭示此前没有获得的信息。</p>
+<p>并非所有数据都有学习价值，也并非所有信息都可以低成本、安全地获得。但相比已经被记录下来的有限数据，一个能够主动行动的系统，拥有一个不断打开的信息空间。</p>
+<p>更重要的是，AI 在物理世界中的学习不应止步于对各个领域知识的积累。</p>
+<p>在不同场景中反复预测、实验、观察结果、修正自己的认知，它可能逐渐掌握一些跨领域的知识：</p>
+<p>如何识别因果关系，如何验证假设，如何在不确定性下决策，甚至如何更有效地学习。</p>
+<p>我把这些理解为有关智能本身的元知识。</p>
+<p>物理 AI 给智能进化带来的机会，不只是更多数据，而是<strong>让智能能够发现自己需要什么数据，并主动创造获得这些数据的条件。</strong></p>
+<p>这可能是智能实现自举的最后一个关键环节。</p>
+<p>由此出发，我有一个更长远的判断：真正有志于通用智能的公司，最终都会需要掌握与物理世界有效交互的能力。</p>
+<p>它们不一定要自己制造机器人。</p>
+<p><strong>但智能不能永远只依赖别人替它观测世界。</strong></p>
+<div class="sources"><p>相关阅读</p><a href="https://chenjing.net/blog/human-in-ai-native-apps.html">AI 原生应用中的人</a><a href="https://deploymentsafety.openai.com/gpt-live-1-2">GPT-Live-1.2 System Card</a><a href="https://openai.com/index/meet-skydive/">Meet Skydive</a></div></article>
+<section id="comments" aria-labelledby="comment-heading">
+<div class="row"><h2 id="comment-heading">留言交流 <small id="cj-total"></small></h2><button type="button" id="cj-refresh">刷新留言</button></div>
+<noscript>请启用 JavaScript 以阅读和发表留言。</noscript>
+<form id="cj-form" hidden>
+<div class="row replying" hidden><span></span><button type="button">取消回复</button></div>
+<input name="nickname" placeholder="昵称" aria-label="昵称" autocomplete="nickname" maxlength="24" required>
+<input name="website" class="trap" autocomplete="off" tabindex="-1" aria-hidden="true">
+<textarea name="body" placeholder="写下你的看法…" aria-label="留言内容" rows="4" maxlength="1500" required></textarea>
+<div class="row"><span class="note">留言公开可见，请勿填写联系方式。</span><button type="submit" class="primary">发表留言</button></div>
+<div role="status" class="feedback"></div>
+</form>
+<div id="cj-status" class="note" role="status">正在读取留言…</div>
+<div id="cj-list"></div>
+<button type="button" id="cj-more" hidden>加载更早的留言</button>
+</section>
+</main><footer><a href="/blog/">返回文章目录</a><a href="/#name">联系我</a></footer></body></html>
