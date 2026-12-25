@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scaling 的第三个维度 | 陈竞</title><meta name="description" content="从训练资源与推理深度出发，探讨分布式智能的第三种 Scaling：如何扩大组织规模、维持长期有效协作，并让组织能力走向普惠。">
+<link rel="canonical" href="https://chenjing.net/blog/scaling-third-dimension.html"><meta name="theme-color" content="#fafaf8">
+<meta property="og:type" content="article"><meta property="og:title" content="Scaling 的第三个维度"><meta property="og:description" content="从训练资源与推理深度出发，探讨分布式智能的第三种 Scaling：如何扩大组织规模、维持长期有效协作，并让组织能力走向普惠。"><meta property="og:url" content="https://chenjing.net/blog/scaling-third-dimension.html"><meta property="og:image" content="https://chenjing.net/assets/scaling-third-dimension/scaling.webp">
+<link rel="stylesheet" href="/assets/cj-essays.css"><link rel="stylesheet" href="/assets/comments.css?v=1"><script defer src="/assets/comments.js?v=1"></script>
+<style>.english-subtitle{font:italic 16px/1.5 Georgia,serif;color:#596662;margin:5px 0 12px}.sources{font-size:14px;color:#596662}.sources a{display:block;margin:4px 0}</style>
+</head><body><header><a href="/">In Search of Possibility · 陈竞</a><a href="/blog/">文章</a></header>
+<main id="main"><article><div class="part">AI 与智能</div>
+<h1>Scaling 的第三个维度</h1><p class="date">陈竞 · <time datetime="2026-12-25">2026 年 12 月 25 日</time></p>
+<p>12 月 17 日，Elad Gil 写了一篇文章，叫 <a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a>。</p>
+<p>他提出了一个很有意思的观察：AI 的能力在加速增长，人们对 AI 的认知却近似线性地传播，而真正的应用普及还要更慢。最早理解和使用 AI 的人，与其他人之间的时间差正在扩大。他用 99% 与 1% 来描述普通 AI 使用者和先行者之间的差异，这并不是一组精确统计，而是对这种差距的判断。</p>
+<p>我认同这个判断。但我更关心的是，接下来的十倍究竟意味着什么。</p>
+<p>如果仅从模型能力的角度理解这十倍，可能还是低估了变化。</p>
+<p>过去我们已经见到两种 Scaling：训练时的 Scaling，推理时的 Scaling。</p>
+<p>现在，我认为正在出现第三个维度：<strong>组织的 Scaling（Organizational Scaling）。</strong></p>
+<h2>一、我们活在不同的 AI 时代</h2>
+<p>对于同一个时代的人来说，他们正在使用的 AI，实际上可能是不同的东西。</p>
+<p>OpenAI 在 12 月 15 日发布的企业报告中披露：今年 5 月，AI 使用强度最高的 10% 企业，每位活跃用户的模型输出量是典型企业的 4.9 倍；到 11 月，这个差距扩大到了 8.1 倍。</p>
+<p>这里衡量的是输出 token，而不是生产力。但它至少揭示了一种现象：即使模型可以被不同用户获得，人们调动智能的方式和程度仍在分化。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/gap.webp" width="1200" height="800" alt="模型能力与社会应用之间的差距（概念示意，非实测曲线）。"><figcaption>模型能力与社会应用之间的差距（概念示意，非实测曲线）。</figcaption></figure>
+<p>截至 2026 年 12 月，Travis Hellstrom 的一项独立估算把全球 AI 使用者大致分为以下几层：</p>
+<table><thead><tr><th>使用方式</th><th>人数估算</th></tr></thead><tbody><tr><td>尚未每周使用生成式 AI</td><td>约 62 亿</td></tr><tr><td>每周免费使用、不涉及编程</td><td>约 17.6 亿</td></tr><tr><td>个人付费、不涉及 AI 编程</td><td>9200 万–1.72 亿</td></tr><tr><td>使用 AI 编程工具</td><td>3400 万–5800 万</td></tr></tbody></table>
+<p>这些数字是以公开数据和假设推算出的当月估计，不是全球普查；没有每周使用也不等于从未使用。更深的两层，目前还缺少可信的全球统计：</p>
+<ul><li>围绕 AI 构建定制化 Harness，把模型、工具、数据、反馈和工作流程组织起来。</li><li>利用 AI 构建下一代 AI 的能力本身。</li></ul>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/adoption.webp" width="1200" height="800" alt="AI 使用由普及逐步走向深度使用与系统构建（概念示意，非比例图）。"><figcaption>AI 使用由普及逐步走向深度使用与系统构建（概念示意，非比例图）。</figcaption></figure>
+<p>从向 AI 提问，到让 AI 完成工作，再到构筑一个能够持续工作的智能系统，是性质不同的几件事。付费与否也并不能直接说明一个人的使用水平。</p>
+<p>那么，我们究竟应该如何衡量一个人使用 AI 的能力？</p>
+<h2>二、Scaling 的三个维度</h2>
+<p>过去几年，我们经历了 AI 能力增长方式的两次重要变化。</p>
+<p><strong>Training-time Scaling：资源。</strong> 通过增加训练算力、数据和模型容量，提升模型所能学习到的能力。它在训练阶段积累智能。</p>
+<p><strong>Test-time Scaling：深度。</strong> 通过在推理阶段投入更多计算预算，让模型有机会进行更长、更深入的推理、搜索与验证。它以额外的计算和时间换取问题求解的深度。</p>
+<p><strong>Organizational Scaling：组织。</strong> 通过组织更多相对独立的智能，使它们能够分工、协作，并在长时间内有效地运行。它扩展的是一个智能系统可以承担的任务规模。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/scaling.webp" width="1200" height="800" alt="从左至右：训练资源、推理深度、有效组织规模。三个 Scaling 维度（概念示意）。"><figcaption>从左至右：训练资源、推理深度、有效组织规模。三个 Scaling 维度（概念示意）。</figcaption></figure>
+<p>这三个维度并不是互相排斥的计算技术分类。分布式训练可以服务于第一个维度，并行推理也可以服务于第二个维度。第三个维度真正不同的地方，在于扩展对象不再只是模型或一次推理，而是智能之间的组织关系。</p>
+<p>在应用端，模型能力已经可以通过服务获得。那么一个人的使用能力，就突出地体现在另外两个尺度上：深度与广度。</p>
+<p><strong>深度，是将 AI 的能力发挥到什么程度。</strong></p>
+<p>有人用 AI 决定今晚吃什么，有人用它研究数学猜想、寻找新的分子或者构建复杂的系统。即使用的是同一个模型，两者实际调动的智能可能相差几个数量级。</p>
+<p>我在使用 AI 编程时有过很强的感受：模型往往有能力把一个问题解决得更深，却并不知道你对这个问题的要求有多深。人必须能够提出足够困难的问题，找到合适的工具和反馈，并且知道怎样验证结果。</p>
+<p>例如，同样是让 AI 做一个自动驾驶模型，可以只让它给出一个常见的网络结构，也可以让它构建训练和仿真系统，设计长尾场景，分析失败原因，验证不同结构之间的差别。后一种工作要求人知道应该怎样把 AI 推到能力边界。</p>
+<p>这不只是写 Prompt 的能力。它是一个人理解问题、定义问题、识别问题边界的能力。</p>
+<p><strong>广度，是能够有效组织和调动多大规模的智能。</strong></p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/axes.webp" width="1200" height="800" alt="深度：将智能推向更复杂的问题；广度：有效组织更多智能。"><figcaption>深度：将智能推向更复杂的问题；广度：有效组织更多智能。</figcaption></figure>
+<p>一个人只调用一个 Agent，和一个人能够让十个、一百个乃至上万个 Agent 长期有效工作，是完全不同的事情。</p>
+<p>前者涉及智力的使用，后者涉及智力的组织。</p>
+<p>训练资源决定了我们能够获得怎样的基座智能；推理 Scaling 让我们进一步发掘它的深度；组织 Scaling 让我们在广度上发挥它的潜力。</p>
+<p>三者可以互相放大。</p>
+<h2>三、Swarm 是个不太好的词</h2>
+<p>Elad Gil 在文章中也谈到了 Agent Swarm，并建议寻找更合适的术语。</p>
+<p>我也不太喜欢 Swarm 这个词。它很容易让人把大量 Agent 的同时运行，错误地理解为规模化的协作。</p>
+<p>我曾在大疆和华为工作。两段经历让我对组织规模有非常不同的感受。</p>
+<p>在大疆，我见过十几个人的初期探索团队做出极具创新性的东西，也经历过上百人规模的产品项目。小团队可以依靠成员之间高密度的沟通、共同的认知和快速的决策完成工作。但当项目继续扩大，原来的组织方式就面临越来越大的挑战。</p>
+<p>在华为，我又看到了另一种能力：上万人可以围绕复杂的系统工程进行长期协作。不是因为这些人比小团队的成员聪明得多，而是因为不同层级之间有成熟的分工、职责、接口和协作机制。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/organization.webp" width="1200" height="800" alt="从小团队到大型组织，协作方式需要随规模发生变化。"><figcaption>从小团队到大型组织，协作方式需要随规模发生变化。</figcaption></figure>
+<p>更大尺度的例子是军队和国家的公共治理。无论评价具体组织的效率如何，其规模之大本身就要求不同于小团队的组织方式。</p>
+<p>一个十几人的团队，和一个上万人的组织，并不是简单的数量关系。</p>
+<p><strong>规模增长到一定程度，组织方式本身必须发生质变。</strong></p>
+<h2>四、一万个 Agent，不等于一个万人组织</h2>
+<p>在我们自己进行多 Agent 协作的尝试中，我也发现了类似的问题。</p>
+<p>当多个 Agent 没有明确的职责边界，共同操作同一个项目时，它们会耗费大量时间处理彼此造成的干扰。</p>
+<p>一个 Agent 对系统建立了某种预期，另一个 Agent 又改变了它依赖的状态。前者重新理解、重新规划、重新修改。这些额外的工作，会随着参与者的增加而增多。</p>
+<p>增加算力和模型数量，并不一定带来相应的产出；有些时候，产生的只是更多需要彼此解决的问题。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/interference.webp" width="1200" height="800" alt="共享边界不清导致相互干扰；职责与接口清晰使并行工作能够集成。"><figcaption>共享边界不清导致相互干扰；职责与接口清晰使并行工作能够集成。</figcaption></figure>
+<p>真正的规模化需要解决一系列工程问题：如何划分责任，如何约定接口，什么信息应该共享，什么信息应该局部化，如何解决冲突，如何验证局部结果与整体目标的关系。</p>
+<p>组织不是让每一个成员知道一切，而是让每一个成员在需要的时候获得正确的信息，并且能够对其他成员形成相对稳定的预期。</p>
+<p>我认为，未来衡量一个 Agent 系统的能力，不能仅仅看同时启动了多少 Agent，而要看它能够在多长的时间范围内，让多少智能保持有效协作并实现目标。</p>
+<p>第三个 Scaling 既发生在空间，也发生在时间：空间上的规模，是可以组织多少智能；时间上的规模，是组织能够持续有效运转多久。</p>
+<p>如果不能做到后者，增加 Agent 数量只是增加短暂的并行算力，而不是扩大一个组织的能力。</p>
+<h2>五、组织的递归</h2>
+<p>一个真正具有规模化能力的组织结构，应该具有两个性质：泛化性与递归性。</p>
+<p>泛化性意味着这种组织方式不应只适用于某一个具体任务。递归性意味着一个组织可以由若干更小的组织构成；局部组织与更大组织有相似的协作机制，但可以承担不同的责任。</p>
+<p>一个负责产品开发的 Agent 组织，可以包含研发、测试和交付子组织。研发子组织内部又可以进一步拆分为多个系统或模块团队。</p>
+<p>不要求每一个 Agent 同时理解整个企业，但每一个层级都需要理解清楚自己的目标、边界和交付结果。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/recursive.webp" width="1200" height="800" alt="相似的组织机制可以递归复用；运行结果为组织结构改进提供反馈。"><figcaption>相似的组织机制可以递归复用；运行结果为组织结构改进提供反馈。</figcaption></figure>
+<p>这让我对 RSI（Recursive Self-Improvement）产生了另一个层面的理解。</p>
+<p>我们通常讨论的是智能个体的递归改进：AI 参与提升 AI 本身的能力，改进后的 AI 又更有能力继续推进这个过程。</p>
+<p>而在组织层面，还有另一条可能的路径：一个 Agent 组织能够构建子组织、测量协作的效果，从长期运行的反馈中发现自身结构的问题，并进一步改进组织结构。</p>
+<p>递归结构是实现规模化的方式，递归自我改进则是让这套方式持续进化的能力。</p>
+<p>今天，我们更多地依靠人设计 Harness，明确各个 Agent 的角色和协作关系。</p>
+<p>下一步，AI 能否自己改进 Harness？再下一步，一组 Agent 能否根据目标自行探索合适的分工、协作结构，并在运行过程中调整自己的组织？</p>
+<p>我并不认为这些问题已经得到解决。但如果这种能力能够真正形成，那么大型组织的能力就不再只能通过人类长期而昂贵的组织建设来获得。</p>
+<h2>六、组织能力的普惠</h2>
+<p>过去，一个人即使拥有很好的想法，能够调动的资源也是有限的。</p>
+<p>他需要找到人、说服人、雇佣人，需要花费很长的时间建立共同认知、管理和组织体系。规模化的组织能力，本身就是大型企业的壁垒。</p>
+<p>AI 最初带来的变化，是个体智力的普惠。但如果智能本身可以被有效地递归组织，下一阶段普惠的可能是组织能力。</p>
+<figure><img loading="lazy" decoding="async" src="/assets/scaling-third-dimension/social.webp" width="1200" height="800" alt="智能组织的实验，可能为理解人类社会提供新手段。"><figcaption>智能组织的实验，可能为理解人类社会提供新手段。</figcaption></figure>
+<p>一个普通人，也许能够调动过去只有大型企业才拥有的研究、设计、工程和运营能力。</p>
+<p>我认为，这才是第三个 Scaling 真正值得期待的部分。智能的供给与智能的组织，过去是两件成本都很高的事情；今天，前者正在变得越来越便宜，后者也开始具备规模化和自我改进的可能。</p>
+<p>而且，这件事还有一个反身性的意义。</p>
+<p>在研究如何组织 AI 的时候，我们借鉴人类的企业、军队和国家。反过来，当我们能够在大量 Agent 的协作中观察不同组织方式的后果时，是否也能借此重新认识我们自己的社会？</p>
+<p>以美国为例，同一个社会既孕育了全球最顶尖的科研和技术团队，也存在显著的认知技能差异。OECD 的 2023 年成人技能调查显示，美国 16–65 岁人群中，34% 的受访者数学技能位于最低一级或以下，高于 OECD 平均的 25%。</p>
+<p>而在选举中，公民的政治权利并不按这一能力进行分配。这种制度如何在平等参与、专业判断、公共利益和长期决策之间取得平衡？当 AI 广泛参与知识生产与治理时，又会出现怎样的新问题？</p>
+<p>过去，我们研究社会组织的一个巨大困难是，很多制度实验无法轻易开展，现实中试错的成本可能需要几代人来承担。</p>
+<p>如果未来我们能在具备递归演进能力的 Agent 社会中建立沙盒，比较不同的分工、信息传播、权力约束、激励和纠错机制，观察它们在不同条件下的长程后果，就可能拥有一种新的研究方法。</p>
+<p>沙盒的结果取决于模型、假设和评价目标，仍需要现实证据检验。但它或许能让一些过去难以讨论的问题变得可以具体地讨论、实验和反复推敲。</p>
+<p>我希望这篇文章能引起两种讨论。</p>
+<p>第一种，关于如何使用 AI。未来的能力增长不一定只是模型强十倍，也取决于单体智能的深度和组织智能的广度。第三个 Scaling 一旦成立，所带来的变化或许远不止十倍。</p>
+<p>第二种，关于如何组织我们自己。当组织能力也变得可以被实验、被复制、被递归改进时，后 AI 时代的企业、社会和国家，又应该以什么样的方式组织？</p>
+<p>这个问题，我很希望和大家一起讨论。</p>
+<hr>
+<p>参考资料</p>
+<ul><li><a href="https://blog.eladgil.com/p/ai-10x-in-2027">Elad Gil, AI 10X in 2027, 2026-12-17</a></li><li><a href="https://openai.com/index/enterprise-ai-in-2027/">OpenAI, AI use is accelerating. So is the gap between companies, 2026-12-15</a></li><li><a href="https://travishellstrom.com/ai-adoption/">Travis Hellstrom, Global AI Adoption Statistics, 2026-12</a></li><li><a href="https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/united-states_427d6aac-en.html">OECD, Survey of Adult Skills 2023: United States, 2024</a></li></ul></article>
+<section id="comments" aria-labelledby="comment-heading">
+<div class="row"><h2 id="comment-heading">留言交流 <small id="cj-total"></small></h2><button type="button" id="cj-refresh">刷新留言</button></div>
+<noscript>请启用 JavaScript 以阅读和发表留言。</noscript>
+<form id="cj-form" hidden>
+<div class="row replying" hidden><span></span><button type="button">取消回复</button></div>
+<input name="nickname" placeholder="昵称" aria-label="昵称" autocomplete="nickname" maxlength="24" required>
+<input name="website" class="trap" autocomplete="off" tabindex="-1" aria-hidden="true">
+<textarea name="body" placeholder="写下你的看法…" aria-label="留言内容" rows="4" maxlength="1500" required></textarea>
+<div class="row"><span class="note">留言公开可见，请勿填写联系方式。</span><button type="submit" class="primary">发表留言</button></div>
+<div role="status" class="feedback"></div>
+</form>
+<div id="cj-status" class="note" role="status">正在读取留言…</div>
+<div id="cj-list"></div>
+<button type="button" id="cj-more" hidden>加载更早的留言</button>
+</section>
+</main><footer><a href="/blog/">返回文章目录</a><a href="/#name">联系我</a></footer></body></html>
